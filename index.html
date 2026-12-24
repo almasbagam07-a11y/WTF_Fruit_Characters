@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WTF Fruit Characters</title>
+<style>
+  :root { --bg:#101522; --panel:#1b2435; --accent:#ffca3a; --text:#f7f8fc; --muted:#b9c2d3; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; font-family:Arial,sans-serif; color:var(--text);
+    background:radial-gradient(circle at top,#293955 0,#101522 58%); padding:24px; }
+  .wrap { max-width:760px; margin:auto; }
+  header { text-align:center; margin:12px 0 24px; }
+  .brand { color:var(--accent); font-weight:900; letter-spacing:5px; font-size:14px; }
+  h1 { margin:10px 0 8px; font-size:clamp(28px,6vw,44px); }
+  .sub { color:var(--muted); line-height:1.5; }
+  .panel { background:rgba(27,36,53,.94); border:1px solid #39465d; border-radius:20px; padding:22px; margin:16px 0; }
+  label { display:block; font-weight:bold; margin:0 0 9px; }
+  select,input[type=file] { width:100%; padding:13px; border-radius:12px; border:1px solid #52617a; background:#111a29; color:white; }
+  .hint { color:var(--muted); font-size:13px; line-height:1.5; margin-top:8px; }
+  button { border:0; border-radius:12px; padding:14px 20px; font-weight:800; cursor:pointer; background:var(--accent); color:#20202a; width:100%; margin-top:16px; font-size:16px; }
+  button:hover { filter:brightness(1.06); }
+  .result { display:none; text-align:center; }
+  .photo { width:min(100%,320px); height:300px; margin:0 auto 18px; border-radius:18px; background:linear-gradient(145deg,#35445e,#111a29); border:2px dashed #72809a; display:flex; align-items:center; justify-content:center; overflow:hidden; color:var(--muted); }
+  .photo img { width:100%; height:100%; object-fit:cover; }
+  .fruit { font-size:50px; margin:6px; }
+  .tag { display:inline-block; color:#222; background:var(--accent); padding:7px 12px; border-radius:99px; font-size:12px; font-weight:900; letter-spacing:1px; }
+  h2 { margin:14px 0 8px; }
+  .story { color:var(--muted); line-height:1.65; }
+  footer { text-align:center; color:#8f9bb0; font-size:12px; padding:16px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div class="brand">WTF</div>
+    <h1>WTF Fruit Characters 🍉</h1>
+    <div class="sub">Fruit select pannunga… unga fruit-oda fun character reveal aagum!</div>
+  </header>
+
+  <section class="panel">
+    <label for="fruit">1. Oru fruit select pannunga</label>
+    <select id="fruit">
+      <option value="mango">🥭 Mango</option>
+      <option value="banana">🍌 Banana</option>
+      <option value="apple">🍎 Apple</option>
+      <option value="orange">🍊 Orange</option>
+      <option value="watermelon">🍉 Watermelon</option>
+      <option value="grapes">🍇 Grapes</option>
+      <option value="pineapple">🍍 Pineapple</option>
+      <option value="strawberry">🍓 Strawberry</option>
+    </select>
+
+    <div style="height:18px"></div>
+    <label for="photo">2. Photo upload pannunga (optional)</label>
+    <input id="photo" type="file" accept="image/*">
+    <div class="hint">Surya photo use panna, ungalukku use panna permission irukkura photo-va upload pannunga. Photo upload pannala na fruit character mattum display aagum.</div>
+    <button id="generate" type="button">REVEAL MY CHARACTER ✨</button>
+  </section>
+
+  <section class="panel result" id="result" aria-live="polite">
+    <div class="tag">WTF FRUIT LINE</div>
+    <div class="fruit" id="emoji">🥭</div>
+    <div class="photo" id="photoBox">Photo inga display aagum</div>
+    <h2 id="character">Mango Guardian</h2>
+    <p class="story" id="description"></p>
+    <button type="button" onclick="window.print()">SAVE / PRINT RESULT</button>
+  </section>
+  <footer>WTF Fruit Characters • Fun personal project</footer>
+</main>
+<script>
+const characters = {
+  mango: { emoji:"🥭", name:"Mango Guardian", line:"Sweetness-oda king! Ellarukkum happy vibes spread pannradhu ivaroda special power." },
+  banana: { emoji:"🍌", name:"Banana Thunder", line:"Energy-oda champion! Tough situation-la kooda positive-a move pannuvaar." },
+  apple: { emoji:"🍎", name:"Apple Protector", line:"Smart-a think panni team-a protect pannradhu ivaroda superpower." },
+  orange: { emoji:"🍊", name:"Orange Flash", line:"Speed, freshness, semma energy — ivar vandha place full bright-a maaridum." },
+  watermelon: { emoji:"🍉", name:"Watermelon Warrior", line:"Cool mind, strong heart. Friends-ku support pannradhu ivaroda style." },
+  grapes: { emoji:"🍇", name:"Grape Master", line:"Teamwork specialist! Ellarayum onna serthu success-ku kondu povaar." },
+  pineapple: { emoji:"🍍", name:"Pineapple Commander", line:"Bold character, confident attitude. Challenge vandhaalum give up panna maattaar." },
+  strawberry: { emoji:"🍓", name:"Strawberry Star", line:"Creative mind and cheerful energy. Small moments-ai special-a maathuvaar." }
+};
+const fruit = document.getElementById("fruit");
+const fileInput = document.getElementById("photo");
+const result = document.getElementById("result");
+let photoUrl = null;
+
+fileInput.addEventListener("change", () => {
+  if (photoUrl) URL.revokeObjectURL(photoUrl);
+  photoUrl = fileInput.files && fileInput.files[0] ? URL.createObjectURL(fileInput.files[0]) : null;
+});
+document.getElementById("generate").addEventListener("click", () => {
+  const item = characters[fruit.value];
+  document.getElementById("emoji").textContent = item.emoji;
+  document.getElementById("character").textContent = item.name;
+  document.getElementById("description").textContent = item.line;
+  const box = document.getElementById("photoBox");
+  box.replaceChildren();
+  if (photoUrl) {
+    const img = document.createElement("img");
+    img.src = photoUrl;
+    img.alt = "Uploaded character photo";
+    box.appendChild(img);
+  } else {
+    box.textContent = "Photo upload pannina inga theriyum 📷";
+  }
+  result.style.display = "block";
+  result.scrollIntoView({ behavior:"smooth", block:"start" });
+});
+</script>
+</body>
+</html>
